@@ -1,0 +1,17 @@
+{
+  "name": "team-battle-bomb-quiz",
+  "version": "0.1.0",
+  "description": "Team Battle Bomb Quiz: Final Pick MVP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "socket.io": "^4.7.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

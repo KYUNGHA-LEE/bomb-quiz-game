@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>선생님 화면 - 폭탄 릴레이 퀴즈</title>
+  <link rel="stylesheet" href="/common.css" />
+</head>
+<body>
+<header>
+  <h1>선생님 화면</h1>
+  <div id="roomTitle"></div>
+</header>
+<main>
+  <section class="card">
+    <h2>1. 기본 설정</h2>
+    <div class="row">
+      <label>팀 수 <input id="teamCount" type="number" min="2" max="8" value="4"></label>
+      <button id="makeTeams">팀/PIN 생성</button>
+      <button class="secondary" id="copyJoinUrl">참가자 URL 복사</button>
+    </div>
+    <p class="small">참가자 URL: <span class="codebox" id="joinUrl"></span></p>
+  </section>
+
+  <section class="card">
+    <h2>2. 문제 데이터 불러오기</h2>
+    <p class="small">예선 행은 주제 제시용입니다. 예: round=예선, question=과일의 종류, timeLimit=45. 결승 행은 선착순 퀴즈용입니다.</p>
+    <div class="row">
+      <button id="loadSample" class="secondary">샘플 문제 넣기</button>
+      <button id="loadQuestions" class="success">문제 불러오기</button>
+    </div>
+    <textarea id="csvText" placeholder="id,round,type,question,optionA,..."></textarea>
+    <div id="questionResult"></div>
+  </section>
+
+  <section class="card control-card prelim-control-card">
+    <h2>3. 예선전 진행 컨트롤</h2>
+    <p class="small">예선은 주제 단어 릴레이입니다. 폭탄 타이머가 끝났을 때 폭탄을 가진 참가자가 그 모둠의 결승 대표가 됩니다.</p>
+    <div class="row">
+      <button id="startPrelim" class="success">예선 시작</button>
+    </div>
+    <div id="teacherGuide" class="notice teacher-guide">먼저 문제를 불러오고 예선을 시작하세요.</div>
+  </section>
+
+  <section class="card control-card final-control-card">
+    <h2>4. 결승전 진행 컨트롤</h2>
+    <p class="small">결승은 탈락자 예측 후 자동 문제 공개, 결승 대표 선착순 정답 방식입니다. 정답 +10점, 오답 -10점, 예측 성공 +10점입니다.</p>
+    <div class="row">
+      <button id="startFinal" class="success">결승 시작</button>
+      <button id="forceShowFinalQuestion" class="warning">문제 강제 공개</button>
+      <button id="skipFinalQuestion" class="secondary">현재 결승 문제 건너뛰기</button>
+      <button id="endFinal" class="danger">결승 종료</button>
+    </div>
+  </section>
+
+  <section class="card" id="summary"></section>
+
+  <section class="card">
+    <h2>모둠 현황</h2>
+    <div id="teams" class="grid grid-4"></div>
+  </section>
+
+  <section class="split-final">
+    <div class="card">
+      <h2>결승 메인</h2>
+      <div id="finalMain"></div>
+    </div>
+    <div class="card">
+      <h2>응원왕 순위</h2>
+      <div id="predictionRank"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>진행 로그</h2>
+    <div id="logs" class="log"></div>
+  </section>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/teacher.js"></script>
+</body>
+</html>
